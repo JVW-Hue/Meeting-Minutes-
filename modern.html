@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Meeting Minutes Template</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2b6cb0;
+            --accent: #ed8936;
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #2d3748;
+            --text-light: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            z-index: 100;
+            transition: background 0.2s;
+        }
+
+        .back-link:hover {
+            background: var(--primary-light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 70px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 30px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .meeting-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .info-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .info-group input,
+        .info-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: var(--bg);
+        }
+
+        .info-group input:focus,
+        .info-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.1);
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: none;
+            padding: 25px;
+        }
+
+        .section:last-child {
+            border-radius: 0 0 10px 10px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-title .icon {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        td input,
+        td select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            background: transparent;
+        }
+
+        td input:hover,
+        td select:hover {
+            background: var(--bg);
+        }
+
+        td input:focus,
+        td select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: white;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .list-item {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .list-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-number {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .list-item textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .list-item textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .action-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .action-item input,
+        .action-item select {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .action-item select {
+            cursor: pointer;
+        }
+
+        .decision-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+            align-items: flex-start;
+        }
+
+        .decision-badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .decision-item textarea {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 40px;
+        }
+
+        .risk-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .risk-item textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 50px;
+        }
+
+        .risk-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .next-meeting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .approval-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .signature-block {
+            text-align: center;
+        }
+
+        .signature-line {
+            border-bottom: 2px solid var(--text);
+            margin-bottom: 8px;
+            padding-bottom: 40px;
+        }
+
+        .signature-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: transparent;
+            border: 2px dashed var(--border);
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .add-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .notes-area {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        @media print {
+            .back-link, .actions, .add-btn {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                padding: 0;
+                padding-top: 0;
+                max-width: 100%;
+            }
+
+            .header {
+                border-radius: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            input, textarea, select {
+                border: 1px solid #ccc !important;
+                background: white !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .action-item {
+                grid-template-columns: 1fr;
+            }
+
+            .risk-item {
+                grid-template-columns: 1fr;
+            }
+
+            .approval-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .back-link {
+                position: static;
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+
+            .container {
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Templates</a>
+
+    <div class="container">
+        <div class="header">
+            <h1>Meeting Minutes</h1>
+            <p>Modern Template - Clean & Professional</p>
+        </div>
+
+        <div class="meeting-info">
+            <div class="info-group">
+                <label>Meeting Title</label>
+                <input type="text" placeholder="e.g., Q4 Planning Review">
+            </div>
+            <div class="info-group">
+                <label>Date</label>
+                <input type="date">
+            </div>
+            <div class="info-group">
+                <label>Time</label>
+                <input type="time">
+            </div>
+            <div class="info-group">
+                <label>Duration</label>
+                <input type="text" placeholder="e.g., 1 hour">
+            </div>
+            <div class="info-group">
+                <label>Location</label>
+                <input type="text" placeholder="e.g., Conference Room A / Zoom">
+            </div>
+            <div class="info-group">
+                <label>Meeting Type</label>
+                <select>
+                    <option value="">Select type...</option>
+                    <option>Weekly Standup</option>
+                    <option>Project Review</option>
+                    <option>Board Meeting</option>
+                    <option>Team Sync</option>
+                    <option>Client Meeting</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="info-group">
+                <label>Chairperson</label>
+                <input type="text" placeholder="Meeting leader">
+            </div>
+            <div class="info-group">
+                <label>Minutes Recorded By</label>
+                <input type="text" placeholder="Your name">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">👥</span>
+                Attendees
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role / Title</th>
+                            <th>Organization</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendees-list">
+                        <tr>
+                            <td><input type="text" placeholder="Name"></td>
+                            <td><input type="text" placeholder="Role"></td>
+                            <td><input type="text" placeholder="Organization"></td>
+                            <td>
+                                <select>
+                                    <option>Present</option>
+                                    <option>Absent</option>
+                                    <option>Excused</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" placeholder="Name"></td>
+                            <td><input type="text" placeholder="Role"></td>
+                            <td><input type="text" placeholder="Organization"></td>
+                            <td>
+                                <select>
+                                    <option>Present</option>
+                                    <option>Absent</option>
+                                    <option>Excused</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" placeholder="Name"></td>
+                            <td><input type="text" placeholder="Role"></td>
+                            <td><input type="text" placeholder="Organization"></td>
+                            <td>
+                                <select>
+                                    <option>Present</option>
+                                    <option>Absent</option>
+                                    <option>Excused</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="add-btn" onclick="addAttendee()">+ Add Attendee</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📋</span>
+                Agenda
+            </div>
+            <div class="item-list" id="agenda-list">
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <div class="item-number">1</div>
+                    </div>
+                    <textarea placeholder="Agenda item description..."></textarea>
+                </div>
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <div class="item-number">2</div>
+                    </div>
+                    <textarea placeholder="Agenda item description..."></textarea>
+                </div>
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <div class="item-number">3</div>
+                    </div>
+                    <textarea placeholder="Agenda item description..."></textarea>
+                </div>
+            </div>
+            <button class="add-btn" onclick="addAgendaItem()">+ Add Agenda Item</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">💬</span>
+                Discussion Notes
+            </div>
+            <div class="item-list" id="discussion-list">
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <div class="item-number">1</div>
+                    </div>
+                    <textarea placeholder="Discussion points, key insights, and conversation summary..."></textarea>
+                </div>
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <div class="item-number">2</div>
+                    </div>
+                    <textarea placeholder="Discussion points, key insights, and conversation summary..."></textarea>
+                </div>
+            </div>
+            <button class="add-btn" onclick="addDiscussionItem()">+ Add Discussion Point</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">✅</span>
+                Decisions Made
+            </div>
+            <div class="item-list" id="decisions-list">
+                <div class="decision-item">
+                    <span class="decision-badge">DECISION 1</span>
+                    <textarea placeholder="Describe the decision and rationale..."></textarea>
+                </div>
+                <div class="decision-item">
+                    <span class="decision-badge">DECISION 2</span>
+                    <textarea placeholder="Describe the decision and rationale..."></textarea>
+                </div>
+            </div>
+            <button class="add-btn" onclick="addDecision()">+ Add Decision</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">🎯</span>
+                Action Items
+            </div>
+            <div class="item-list" id="actions-list">
+                <div class="action-item">
+                    <input type="text" placeholder="Task description">
+                    <input type="text" placeholder="Assigned to">
+                    <input type="date">
+                    <select>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                        <option>Blocked</option>
+                    </select>
+                </div>
+                <div class="action-item">
+                    <input type="text" placeholder="Task description">
+                    <input type="text" placeholder="Assigned to">
+                    <input type="date">
+                    <select>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                        <option>Blocked</option>
+                    </select>
+                </div>
+                <div class="action-item">
+                    <input type="text" placeholder="Task description">
+                    <input type="text" placeholder="Assigned to">
+                    <input type="date">
+                    <select>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                        <option>Blocked</option>
+                    </select>
+                </div>
+            </div>
+            <button class="add-btn" onclick="addActionItem()">+ Add Action Item</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">⚠️</span>
+                Risks & Issues
+            </div>
+            <div class="item-list" id="risks-list">
+                <div class="risk-item">
+                    <div>
+                        <div class="risk-label">Description</div>
+                        <textarea placeholder="Risk or issue description..."></textarea>
+                    </div>
+                    <div>
+                        <div class="risk-label">Impact</div>
+                        <textarea placeholder="Potential impact..."></textarea>
+                    </div>
+                    <div>
+                        <div class="risk-label">Mitigation</div>
+                        <textarea placeholder="Mitigation plan..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <button class="add-btn" onclick="addRisk()">+ Add Risk/Issue</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">💰</span>
+                Budget Notes
+            </div>
+            <textarea class="notes-area" placeholder="Budget items, spending notes, financial updates..."></textarea>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📎</span>
+                Attachments & References
+            </div>
+            <textarea class="notes-area" placeholder="List any attached documents, links, or reference materials..."></textarea>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📅</span>
+                Next Meeting
+            </div>
+            <div class="next-meeting-grid">
+                <div class="info-group">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+                <div class="info-group">
+                    <label>Time</label>
+                    <input type="time">
+                </div>
+                <div class="info-group">
+                    <label>Location</label>
+                    <input type="text" placeholder="Location or virtual link">
+                </div>
+                <div class="info-group">
+                    <label>Tentative Agenda</label>
+                    <input type="text" placeholder="Main topics for next meeting">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">✍️</span>
+                Approval
+            </div>
+            <p style="margin-bottom:20px; color:var(--text-light); font-size:0.9rem;">
+                These minutes were approved by the following on the date indicated:
+            </p>
+            <div class="approval-grid">
+                <div class="signature-block">
+                    <div class="signature-line"></div>
+                    <div class="signature-label">Meeting Chairperson</div>
+                    <input type="text" placeholder="Name" style="margin-top:8px; padding:6px; border:1px solid var(--border); border-radius:4px; text-align:center; width:80%;">
+                    <br>
+                    <input type="date" style="margin-top:8px; padding:6px; border:1px solid var(--border); border-radius:4px;">
+                </div>
+                <div class="signature-block">
+                    <div class="signature-line"></div>
+                    <div class="signature-label">Minutes Secretary</div>
+                    <input type="text" placeholder="Name" style="margin-top:8px; padding:6px; border:1px solid var(--border); border-radius:4px; text-align:center; width:80%;">
+                    <br>
+                    <input type="date" style="margin-top:8px; padding:6px; border:1px solid var(--border); border-radius:4px;">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📤</span>
+                Distribution List
+            </div>
+            <textarea class="notes-area" placeholder="List recipients who should receive these minutes..."></textarea>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button class="btn btn-secondary" onclick="clearForm()">🗑️ Clear Form</button>
+        </div>
+    </div>
+
+    <script>
+        let agendaCount = 3;
+        let discussionCount = 2;
+        let decisionCount = 2;
+
+        function addAttendee() {
+            const tbody = document.getElementById('attendees-list');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><input type="text" placeholder="Name"></td>
+                <td><input type="text" placeholder="Role"></td>
+                <td><input type="text" placeholder="Organization"></td>
+                <td>
+                    <select>
+                        <option>Present</option>
+                        <option>Absent</option>
+                        <option>Excused</option>
+                    </select>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        function addAgendaItem() {
+            agendaCount++;
+            const list = document.getElementById('agenda-list');
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `
+                <div class="list-item-header">
+                    <div class="item-number">${agendaCount}</div>
+                </div>
+                <textarea placeholder="Agenda item description..."></textarea>
+            `;
+            list.appendChild(item);
+        }
+
+        function addDiscussionItem() {
+            discussionCount++;
+            const list = document.getElementById('discussion-list');
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `
+                <div class="list-item-header">
+                    <div class="item-number">${discussionCount}</div>
+                </div>
+                <textarea placeholder="Discussion points, key insights, and conversation summary..."></textarea>
+            `;
+            list.appendChild(item);
+        }
+
+        function addDecision() {
+            decisionCount++;
+            const list = document.getElementById('decisions-list');
+            const item = document.createElement('div');
+            item.className = 'decision-item';
+            item.innerHTML = `
+                <span class="decision-badge">DECISION ${decisionCount}</span>
+                <textarea placeholder="Describe the decision and rationale..."></textarea>
+            `;
+            list.appendChild(item);
+        }
+
+        function addActionItem() {
+            const list = document.getElementById('actions-list');
+            const item = document.createElement('div');
+            item.className = 'action-item';
+            item.innerHTML = `
+                <input type="text" placeholder="Task description">
+                <input type="text" placeholder="Assigned to">
+                <input type="date">
+                <select>
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                    <option>Blocked</option>
+                </select>
+            `;
+            list.appendChild(item);
+        }
+
+        function addRisk() {
+            const list = document.getElementById('risks-list');
+            const item = document.createElement('div');
+            item.className = 'risk-item';
+            item.innerHTML = `
+                <div>
+                    <div class="risk-label">Description</div>
+                    <textarea placeholder="Risk or issue description..."></textarea>
+                </div>
+                <div>
+                    <div class="risk-label">Impact</div>
+                    <textarea placeholder="Potential impact..."></textarea>
+                </div>
+                <div>
+                    <div class="risk-label">Mitigation</div>
+                    <textarea placeholder="Mitigation plan..."></textarea>
+                </div>
+            `;
+            list.appendChild(item);
+        }
+
+        function clearForm() {
+            if (confirm('Are you sure you want to clear all fields? This cannot be undone.')) {
+                document.querySelectorAll('input[type="text"], input[type="date"], input[type="time"], textarea').forEach(el => {
+                    el.value = '';
+                });
+                document.querySelectorAll('select').forEach(el => {
+                    el.selectedIndex = 0;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
